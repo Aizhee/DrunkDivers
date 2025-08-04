@@ -35,6 +35,9 @@ Fork this repo, open in Godot, and hit play.
 Sprites include a **free homeless character** sprite from CraftPix:
 [craftpix.net/freebies/free-homeless-character-sprite-sheets-pixel-art](https://craftpix.net/freebies/free-homeless-character-sprite-sheets-pixel-art/?srsltid=AfmBOorCXMf0XGnLUI4NQ4wWp6n8eQdRRQyaIqNM2FaFPEPDjxwnIv7b)
 
+or go to releases, and download the APK
+https://github.com/Aizhee/DrunkDivers/releases
+
 ---
 
 ## 🧠 Features
