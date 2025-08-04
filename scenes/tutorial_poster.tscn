@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3 uid="uid://xloatggdipom"]
+
+[ext_resource type="Script" path="res://scenes/tutorial_poster.gd" id="1_6i05w"]
+[ext_resource type="Texture2D" uid="uid://cohyv77evrpqw" path="res://img/poster_main.png" id="1_dxhsa"]
+[ext_resource type="Texture2D" uid="uid://dtqm5g1lbo0vl" path="res://sprites/ui/interact_exit.png" id="2_3iqch"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_as63c"]
+atlas = ExtResource("2_3iqch")
+region = Rect2(5, 43, 33, 33)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vy7gh"]
+load_path = "res://.godot/imported/interact_exit.png-0ea11f4db3eda4ee72176940243e890a.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j65tf"]
+atlas = SubResource("CompressedTexture2D_vy7gh")
+region = Rect2(43, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tin2g"]
+atlas = SubResource("CompressedTexture2D_vy7gh")
+region = Rect2(43, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j687d"]
+atlas = ExtResource("2_3iqch")
+region = Rect2(5, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh21q"]
+atlas = ExtResource("2_3iqch")
+region = Rect2(5, 43, 33, 33)
+
+[node name="tutorial_poster" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6i05w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941176, 0.0862745, 0.129412, 0.866667)
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.625
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 87
+
+[node name="ScrollContainer" type="ScrollContainer" parent="AspectRatioContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="AspectRatioContainer/MarginContainer/ScrollContainer"]
+layout_mode = 2
+texture = ExtResource("1_dxhsa")
+
+[node name="CloseBtn" type="TextureButton" parent="."]
+offset_left = 1097.0
+offset_top = 15.0
+offset_right = 1130.0
+offset_bottom = 48.0
+scale = Vector2(1.40524, 1.40524)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_as63c")
+texture_pressed = SubResource("AtlasTexture_j65tf")
+texture_hover = SubResource("AtlasTexture_tin2g")
+texture_disabled = SubResource("AtlasTexture_j687d")
+texture_focused = SubResource("AtlasTexture_kh21q")

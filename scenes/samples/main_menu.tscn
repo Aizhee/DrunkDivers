@@ -1,0 +1,614 @@
+[gd_scene load_steps=33 format=3 uid="uid://chee17ae0u5op"]
+
+[ext_resource type="Theme" uid="uid://byds11vsd6ber" path="res://themes/pixelart/pixelart.tres" id="1_0bcbq"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_7gw0o"]
+[ext_resource type="FontFile" uid="uid://07yvi11ui7vg" path="res://fonts/Peaberry/PeaberryMono.ttf" id="1_i2dk5"]
+[ext_resource type="StyleBox" uid="uid://b6h4sqok6xlxy" path="res://themes/pixelart/button_normal_style.tres" id="2_40phc"]
+[ext_resource type="StyleBox" uid="uid://dj0ib6qvmygdj" path="res://themes/pixelart/button_pressed_style.tres" id="3_u8ajb"]
+[ext_resource type="Texture2D" uid="uid://c8yfrjpm5qqjt" path="res://sprites/ui/ui-tileset.png" id="4_05n6c"]
+[ext_resource type="Script" path="res://scripts/ui/audio_menu.gd" id="4_mjs4o"]
+[ext_resource type="Texture2D" uid="uid://te2od3bngkjx" path="res://img/main_menu_bg.png" id="6_j8cnb"]
+[ext_resource type="PackedScene" uid="uid://f6alqrs88co0" path="res://scenes/scene_transitions/fade_transition.tscn" id="10_hhkrj"]
+[ext_resource type="Theme" uid="uid://dogtkrqueit6j" path="res://themes/defaultt.tres" id="11_dlipr"]
+[ext_resource type="FontFile" uid="uid://b2rmuu2e53q1m" path="res://fonts/VCR_OSD_MONO.ttf" id="11_sti6a"]
+[ext_resource type="StyleBox" uid="uid://c8d6oepp0uj2s" path="res://scenes/samples/blank_style_box_line.tres" id="12_2hbrd"]
+[ext_resource type="Script" path="res://scenes/samples/Settings Menu.gd" id="13_406d8"]
+[ext_resource type="StyleBox" uid="uid://dgsbdf44j4ukj" path="res://scenes/samples/blank_hover_style_box_line.tres" id="13_vvy62"]
+[ext_resource type="Texture2D" uid="uid://815igkgkhoxt" path="res://img/Settings.png" id="13_x1mdp"]
+[ext_resource type="Texture2D" uid="uid://bqxf78xsu6pv5" path="res://img/About.png" id="16_2xqbk"]
+[ext_resource type="PackedScene" uid="uid://btoh85uiyehoo" path="res://scenes/samples/intro_cutscene.tscn" id="17_i2683"]
+[ext_resource type="Texture2D" uid="uid://ce3jyqtrcm4dd" path="res://img/New Game.png" id="18_eivky"]
+[ext_resource type="Script" path="res://scenes/samples/DifficultyControl.gd" id="19_3h1xw"]
+[ext_resource type="Texture2D" uid="uid://dc0uelgwxprvs" path="res://sprites/ui/select.png" id="19_txuct"]
+[ext_resource type="AudioStream" uid="uid://covsniue5nrxl" path="res://audio/Menu-Music.wav" id="21_d7mwt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ve7hb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n3wa8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rbmb2"]
+texture = ExtResource("4_05n6c")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.16192
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 48, 48)
+
+[sub_resource type="Theme" id="Theme_un6xn"]
+default_font = ExtResource("1_i2dk5")
+Button/constants/h_separation = 0
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 30
+Button/fonts/font = ExtResource("1_i2dk5")
+Button/styles/disabled = null
+Button/styles/focus = SubResource("StyleBoxEmpty_ve7hb")
+Button/styles/hover = ExtResource("2_40phc")
+Button/styles/normal = ExtResource("2_40phc")
+Button/styles/pressed = ExtResource("3_u8ajb")
+Label/colors/font_color = Color(0.317647, 0.321569, 0.384314, 1)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 1
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_i2dk5")
+Label/styles/normal = SubResource("StyleBoxEmpty_n3wa8")
+Panel/styles/panel = SubResource("StyleBoxTexture_rbmb2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_dknkv"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_88n0y"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_ac4ix"]
+font_size = 25
+
+[sub_resource type="Animation" id="Animation_ro8gj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/MainMenuRect/Main Menu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel/SettingsRect/Settings Menu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_u1ere"]
+resource_name = "main_menu"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/MainMenuRect/Main Menu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel/SettingsRect/Settings Menu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ns3jf"]
+resource_name = "settings_menu"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel/MainMenuRect/Main Menu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1152, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel/SettingsRect/Settings Menu:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xq8ga"]
+_data = {
+"RESET": SubResource("Animation_ro8gj"),
+"main_menu": SubResource("Animation_u1ere"),
+"settings_menu": SubResource("Animation_ns3jf")
+}
+
+[node name="menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = SubResource("Theme_un6xn")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0bcbq")
+
+[node name="MainMenuRect" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_j8cnb")
+expand_mode = 2
+
+[node name="Main Menu" type="AspectRatioContainer" parent="Panel/MainMenuRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 3456.0
+offset_bottom = 1944.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_406d8")
+
+[node name="Menu Control" type="Control" parent="Panel/MainMenuRect/Main Menu" node_paths=PackedStringArray("start_button", "settings_button", "about_button", "exit_button", "main_menu_container", "settings_menu_container", "about_menu_container", "panel")]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_7gw0o")
+start_button = NodePath("../MarginContainer/VBoxContainer/start_button")
+settings_button = NodePath("../MarginContainer/VBoxContainer/settings_button")
+about_button = NodePath("../MarginContainer/VBoxContainer/about_button")
+exit_button = NodePath("../MarginContainer/VBoxContainer/exit_button")
+main_menu_container = NodePath("..")
+settings_menu_container = NodePath("../../../SettingsRect/Settings Menu")
+about_menu_container = NodePath("../../../AboutRect/Container2")
+panel = NodePath("../../..")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/MainMenuRect/Main Menu"]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MainMenuRect/Main Menu/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+size_flags_stretch_ratio = 1.53
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="start_button" type="Button" parent="Panel/MainMenuRect/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_type_variation = &"blank"
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Start"
+flat = true
+
+[node name="settings_button" type="Button" parent="Panel/MainMenuRect/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("11_dlipr")
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Settings"
+flat = true
+
+[node name="about_button" type="Button" parent="Panel/MainMenuRect/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "About"
+flat = true
+
+[node name="exit_button" type="Button" parent="Panel/MainMenuRect/Main Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Quit"
+flat = true
+
+[node name="SettingsRect" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = -1.0
+offset_right = 2305.0
+offset_bottom = 648.0
+texture = ExtResource("13_x1mdp")
+expand_mode = 2
+
+[node name="Settings Menu" type="AspectRatioContainer" parent="Panel/SettingsRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 4611.0
+offset_bottom = 1947.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("13_406d8")
+
+[node name="Audio Control" type="Control" parent="Panel/SettingsRect/Settings Menu" node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "sensitivity_slider")]
+layout_mode = 2
+script = ExtResource("4_mjs4o")
+master_slider = NodePath("../MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HSlider")
+music_slider = NodePath("../MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HSlider2")
+sfx_slider = NodePath("../MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HSlider3")
+sensitivity_slider = NodePath("../MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/HSlider4")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/SettingsRect/Settings Menu"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/SettingsRect/Settings Menu/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label4" type="Label" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_0bcbq")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Sensitivity"
+label_settings = SubResource("LabelSettings_dknkv")
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_0bcbq")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Master"
+label_settings = SubResource("LabelSettings_dknkv")
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_0bcbq")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Music
+"
+label_settings = SubResource("LabelSettings_88n0y")
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "SFX
+"
+label_settings = SubResource("LabelSettings_ac4ix")
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 23
+alignment = 1
+
+[node name="HSlider4" type="HSlider" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("1_0bcbq")
+min_value = 20.0
+value = 80.0
+
+[node name="HSlider" type="HSlider" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("1_0bcbq")
+max_value = 1.0
+step = 0.01
+
+[node name="HSlider2" type="HSlider" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("1_0bcbq")
+max_value = 1.0
+step = 0.01
+
+[node name="HSlider3" type="HSlider" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme = ExtResource("1_0bcbq")
+max_value = 1.0
+step = 0.01
+
+[node name="Button" type="Button" parent="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("11_dlipr")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "
+Return"
+
+[node name="AboutRect" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = -1155.0
+offset_bottom = 649.0
+texture = ExtResource("16_2xqbk")
+expand_mode = 1
+
+[node name="Container2" type="Container" parent="Panel/AboutRect"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 504.0
+offset_top = 173.5
+offset_right = 3.0
+offset_bottom = 225.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/AboutRect/Container2"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/AboutRect/Container2/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/AboutRect/Container2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="Panel/AboutRect/Container2/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme = ExtResource("11_dlipr")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Return"
+
+[node name="DifficultyRect" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_top = 648.0
+offset_right = 1155.0
+offset_bottom = 1298.0
+texture = ExtResource("18_eivky")
+expand_mode = 1
+
+[node name="Difficulty" type="AspectRatioContainer" parent="Panel/DifficultyRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DifficultyControl" type="Control" parent="Panel/DifficultyRect/Difficulty"]
+layout_mode = 2
+script = ExtResource("19_3h1xw")
+start_scene_path = ExtResource("17_i2683")
+transition_path = ExtResource("10_hhkrj")
+
+[node name="ContinueBtn" type="Button" parent="Panel/DifficultyRect"]
+layout_mode = 2
+offset_left = 900.0
+offset_top = 574.0
+offset_right = 1098.0
+offset_bottom = 602.0
+size_flags_vertical = 0
+theme = ExtResource("11_dlipr")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Continue >>"
+alignment = 2
+
+[node name="ReturnBtn" type="Button" parent="Panel/DifficultyRect"]
+layout_mode = 2
+offset_left = 72.0
+offset_top = 574.0
+offset_right = 270.0
+offset_bottom = 602.0
+size_flags_vertical = 0
+theme = ExtResource("11_dlipr")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Return"
+alignment = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/DifficultyRect"]
+layout_mode = 2
+offset_left = 128.0
+offset_top = 207.0
+offset_right = 378.0
+offset_bottom = 529.0
+size_flags_stretch_ratio = 1.53
+theme_override_constants/separation = 43
+alignment = 1
+
+[node name="blacked_out" type="Button" parent="Panel/DifficultyRect/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_type_variation = &"blank"
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "BlAcked Out"
+flat = true
+
+[node name="wasted" type="Button" parent="Panel/DifficultyRect/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_type_variation = &"blank"
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "WastEd"
+flat = true
+
+[node name="tipsy" type="Button" parent="Panel/DifficultyRect/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "TipSy"
+flat = true
+
+[node name="sober" type="Button" parent="Panel/DifficultyRect/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("11_dlipr")
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_styles/normal = ExtResource("12_2hbrd")
+theme_override_styles/hover = ExtResource("13_vvy62")
+theme_override_styles/pressed = ExtResource("13_vvy62")
+theme_override_styles/disabled = ExtResource("12_2hbrd")
+theme_override_styles/focus = ExtResource("12_2hbrd")
+text = "Sober"
+flat = true
+
+[node name="TitleDifficulty" type="Label" parent="Panel/DifficultyRect"]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 331.0
+offset_right = 706.0
+offset_bottom = 368.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_font_sizes/font_size = 38
+text = "BlAcked OuT"
+
+[node name="DescDifficulty" type="Label" parent="Panel/DifficultyRect"]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 398.0
+offset_right = 1079.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_sti6a")
+theme_override_font_sizes/font_size = 21
+text = "Nightmare Mode (You have no idea where you are, and neither does your sonar.)"
+autowrap_mode = 2
+clip_text = true
+
+[node name="PointerSprite" type="Sprite2D" parent="Panel/DifficultyRect"]
+position = Vector2(100, 261)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("19_txuct")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_xq8ga")
+}
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_d7mwt")
+volume_db = -6.457
+bus = &"Music"
+
+[connection signal="pressed" from="Panel/MainMenuRect/Main Menu/MarginContainer/VBoxContainer/settings_button" to="Panel/SettingsRect/Settings Menu" method="show"]
+[connection signal="pressed" from="Panel/SettingsRect/Settings Menu/MarginContainer/VBoxContainer/Button" to="Panel/MainMenuRect/Main Menu/Menu Control" method="_on_return_main_menu_button_pressed"]
+[connection signal="pressed" from="Panel/AboutRect/Container2/MarginContainer/HBoxContainer/VBoxContainer/Button" to="Panel/MainMenuRect/Main Menu/Menu Control" method="_on_return_main_menu_button_pressed"]
+[connection signal="pressed" from="Panel/DifficultyRect/ContinueBtn" to="Panel/MainMenuRect/Main Menu/Menu Control" method="_on_return_main_menu_button_pressed"]
+[connection signal="pressed" from="Panel/DifficultyRect/ReturnBtn" to="Panel/MainMenuRect/Main Menu/Menu Control" method="_on_return_main_menu_button_pressed"]

@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3 uid="uid://btoh85uiyehoo"]
+
+[ext_resource type="Script" path="res://scenes/samples/intro_cutscene.gd" id="1_8ksxv"]
+[ext_resource type="FontFile" uid="uid://b2rmuu2e53q1m" path="res://fonts/VCR_OSD_MONO.ttf" id="2_83i4q"]
+[ext_resource type="PackedScene" uid="uid://tqr8mcs2r0kr" path="res://scenes/samples/main_scene.tscn" id="2_imr1g"]
+[ext_resource type="PackedScene" uid="uid://f6alqrs88co0" path="res://scenes/scene_transitions/fade_transition.tscn" id="3_06prk"]
+[ext_resource type="Theme" uid="uid://dogtkrqueit6j" path="res://themes/defaultt.tres" id="3_lwxol"]
+[ext_resource type="StyleBox" uid="uid://c8d6oepp0uj2s" path="res://scenes/samples/blank_style_box_line.tres" id="4_bty88"]
+[ext_resource type="StyleBox" uid="uid://dgsbdf44j4ukj" path="res://scenes/samples/blank_hover_style_box_line.tres" id="5_jcp8a"]
+[ext_resource type="AudioStream" uid="uid://c6whdh5hyn3o1" path="res://audio/faxmov.wav" id="8_a4j23"]
+[ext_resource type="AudioStream" uid="uid://cinsxhe3exmfp" path="res://audio/fax_end.wav" id="9_snyva"]
+
+[node name="intro_cutscene" type="Node"]
+script = ExtResource("1_8ksxv")
+start_scene_path = ExtResource("2_imr1g")
+transition_path = ExtResource("3_06prk")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_right = 90
+
+[node name="Label" type="Label" parent="AspectRatioContainer/MarginContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_83i4q")
+theme_override_font_sizes/font_size = 21
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="AspectRatioContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="ContinueBtnn" type="Button" parent="AspectRatioContainer/MarginContainer/Label2"]
+layout_mode = 2
+offset_left = 41.0
+offset_top = 271.0
+offset_right = 1013.0
+offset_bottom = 294.0
+size_flags_vertical = 0
+theme = ExtResource("3_lwxol")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = ExtResource("4_bty88")
+theme_override_styles/hover = ExtResource("5_jcp8a")
+theme_override_styles/pressed = ExtResource("5_jcp8a")
+theme_override_styles/disabled = ExtResource("4_bty88")
+theme_override_styles/focus = ExtResource("4_bty88")
+text = "Continue >>"
+alignment = 2
+
+[node name="FaxMovingSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_a4j23")
+volume_db = 1.0
+bus = &"SFX"
+
+[node name="FaxStopSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_snyva")
+volume_db = 1.0
+bus = &"SFX"

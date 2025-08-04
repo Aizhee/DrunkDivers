@@ -1,0 +1,103 @@
+[gd_scene load_steps=12 format=3 uid="uid://dv83itjr1u06r"]
+
+[ext_resource type="Script" path="res://sprites/ui/end_screen.gd" id="1_3rkdm"]
+[ext_resource type="FontFile" uid="uid://b2rmuu2e53q1m" path="res://fonts/VCR_OSD_MONO.ttf" id="1_ecirg"]
+[ext_resource type="PackedScene" path="res://scenes/common/ui/save_button.tscn" id="2_a6ifp"]
+[ext_resource type="Theme" uid="uid://dogtkrqueit6j" path="res://themes/defaultt.tres" id="3_gm7b8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_relhh"]
+line_spacing = 5.0
+font_size = 102
+
+[sub_resource type="LabelSettings" id="LabelSettings_0b6fb"]
+line_spacing = 5.0
+font_size = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2rhis"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrvlu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ewujf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b58nu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_me0xi"]
+
+[node name="end_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3rkdm")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941176, 0.0862745, 0.129412, 0.866667)
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AspectRatioContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 29
+alignment = 1
+
+[node name="end_state" type="Label" parent="AspectRatioContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ecirg")
+text = "YOU WIN"
+label_settings = SubResource("LabelSettings_relhh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="description" type="Label" parent="AspectRatioContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_ecirg")
+theme_override_font_sizes/font_size = 20
+text = "
+You've finished your job. for now...
+
+"
+label_settings = SubResource("LabelSettings_0b6fb")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AspectRatioContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="main_menu_button" parent="AspectRatioContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_a6ifp")]
+layout_mode = 2
+theme = ExtResource("3_gm7b8")
+theme_type_variation = &"new"
+theme_override_fonts/font = ExtResource("1_ecirg")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_2rhis")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lrvlu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ewujf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_b58nu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_me0xi")
+text = "
+MAIN MENU
+
+"

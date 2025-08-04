@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cnyap3vr5snau"]
+
+[ext_resource type="Script" path="res://sprites/ui/map_maker.gd" id="1_t8083"]
+
+[node name="Node2D" type="TileMap"]
+format = 2
+script = ExtResource("1_t8083")

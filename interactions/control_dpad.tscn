@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3 uid="uid://bbjcx2epsecmh"]
+
+[ext_resource type="Texture2D" uid="uid://b63qrbxyxwtk2" path="res://sprites/ui/dpad_large-sheet.png" id="1_aepur"]
+[ext_resource type="Script" path="res://addons/touch_joystick/joystick.gd" id="2_f2tj1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcbhc"]
+atlas = ExtResource("1_aepur")
+region = Rect2(0, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aeoe0"]
+atlas = ExtResource("1_aepur")
+region = Rect2(2000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36jss"]
+atlas = ExtResource("1_aepur")
+region = Rect2(4000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arm5k"]
+atlas = ExtResource("1_aepur")
+region = Rect2(6000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4jas"]
+atlas = ExtResource("1_aepur")
+region = Rect2(8000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnre3"]
+atlas = ExtResource("1_aepur")
+region = Rect2(10000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxgbh"]
+atlas = ExtResource("1_aepur")
+region = Rect2(12000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02dom"]
+atlas = ExtResource("1_aepur")
+region = Rect2(14000, 0, 2000, 2000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqcv0"]
+atlas = ExtResource("1_aepur")
+region = Rect2(16000, 0, 2000, 2000)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efw8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcbhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aeoe0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36jss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arm5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4jas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnre3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxgbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02dom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqcv0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ControlDpad" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(177.25, 476.75)
+scale = Vector2(0.11875, 0.11875)
+sprite_frames = SubResource("SpriteFrames_efw8l")
+
+[node name="TouchScreenJoystick" type="Node2D" parent="."]
+position = Vector2(175, 474)
+script = ExtResource("2_f2tj1")
+base_color = Color(1, 0, 1, 0)
+size = 117.075
+left = &"move_left"
+right = &"move_right"
+up = &"move_up"
+down = &"move_down"

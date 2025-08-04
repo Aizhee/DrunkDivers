@@ -1,0 +1,384 @@
+[gd_scene load_steps=52 format=3 uid="uid://tqr8mcs2r0kr"]
+
+[ext_resource type="Script" path="res://scenes/samples/ui.gd" id="1_i04i0"]
+[ext_resource type="PackedScene" uid="uid://buxiy81jc6nc2" path="res://sprites/ui/helm.tscn" id="3_6x4ip"]
+[ext_resource type="PackedScene" uid="uid://dv83itjr1u06r" path="res://sprites/ui/end_screen.tscn" id="3_y3okq"]
+[ext_resource type="PackedScene" uid="uid://couw47qtowlba" path="res://sprites/ui/image_screen.tscn" id="4_k0lk2"]
+[ext_resource type="Script" path="res://scripts/camera/camera_targeter.gd" id="5_8twu0"]
+[ext_resource type="TileSet" uid="uid://beexykwva7t0i" path="res://game_resources/sample_tileset.tres" id="5_iijwm"]
+[ext_resource type="PackedScene" uid="uid://bwtmsmglkedma" path="res://sprites/ui/engine_screen.tscn" id="5_vrgtx"]
+[ext_resource type="Script" path="res://scripts/utilities/better_tilemap.gd" id="6_ljroe"]
+[ext_resource type="PackedScene" uid="uid://djujqcbughbl" path="res://scenes/common/ui/pause_menu.tscn" id="6_qry4t"]
+[ext_resource type="PackedScene" uid="uid://dnlir14iywfl8" path="res://scenes/common/simple_platformer_character.tscn" id="7_y5jga"]
+[ext_resource type="PackedScene" uid="uid://xloatggdipom" path="res://scenes/tutorial_poster.tscn" id="8_kjiyd"]
+[ext_resource type="Texture2D" uid="uid://cslyte04uu5ju" path="res://img/Main Game.png" id="8_xssx7"]
+[ext_resource type="PackedScene" uid="uid://bbjcx2epsecmh" path="res://interactions/control_dpad.tscn" id="12_jusjl"]
+[ext_resource type="Script" path="res://scenes/samples/SFX.gd" id="12_o2ee1"]
+[ext_resource type="Texture2D" uid="uid://cefxb4tvjmt1k" path="res://sprites/light_textures/light_fade.png" id="13_mlpdu"]
+[ext_resource type="Script" path="res://scenes/samples/touch_controlls.gd" id="14_l6v14"]
+[ext_resource type="Script" path="res://scenes/samples/interactableControl.gd" id="15_1pxxe"]
+[ext_resource type="AudioStream" uid="uid://4j4o8q4eqjia" path="res://audio/flicker1.wav" id="15_3uaui"]
+[ext_resource type="AudioStream" uid="uid://7m2ueb4kk6d6" path="res://audio/flicker2.wav" id="16_i84gg"]
+[ext_resource type="PackedScene" uid="uid://bbgpn5nd2j721" path="res://interactions/interactible.tscn" id="16_mmms4"]
+[ext_resource type="AudioStream" uid="uid://drmrvvxllkrxv" path="res://audio/flicker3.wav" id="17_4qccx"]
+[ext_resource type="AudioStream" uid="uid://bi1rofr7lf2h1" path="res://audio/ambi01.wav" id="17_jlhs8"]
+[ext_resource type="AudioStream" uid="uid://dwj0fgffkbbak" path="res://audio/shipambi.wav" id="18_1oxj5"]
+[ext_resource type="Texture2D" uid="uid://dtqm5g1lbo0vl" path="res://sprites/ui/interact_exit.png" id="18_b0bev"]
+[ext_resource type="Script" path="res://scenes/samples/Music.gd" id="18_nwjwi"]
+[ext_resource type="AudioStream" uid="uid://ccvqljw6wb8jp" path="res://audio/bad_find.wav" id="18_x7hk4"]
+[ext_resource type="AudioStream" uid="uid://2cqnadlr5k2x" path="res://audio/music1.wav" id="19_0ksuy"]
+[ext_resource type="AudioStream" uid="uid://bhhojrg40nmv0" path="res://audio/call_sfx01.wav" id="20_03c2p"]
+[ext_resource type="AudioStream" uid="uid://eqcwlmy61r3o" path="res://audio/ping.wav" id="20_stj4q"]
+[ext_resource type="AudioStream" uid="uid://d36dgtl701t3e" path="res://audio/click.wav" id="20_v5gbp"]
+[ext_resource type="AudioStream" uid="uid://b1d5taan2olqd" path="res://audio/call_sfx02.wav" id="21_0yst3"]
+[ext_resource type="AudioStream" uid="uid://dqppyxbwdodxh" path="res://audio/music01.wav" id="21_bm7sm"]
+[ext_resource type="AudioStream" uid="uid://crnl6s0jd7cat" path="res://audio/music02.wav" id="22_gcpo8"]
+[ext_resource type="Script" path="res://scenes/samples/Lights.gd" id="22_iqrhu"]
+[ext_resource type="AudioStream" uid="uid://bw343f5wrlv1m" path="res://audio/call_sfx03.wav" id="22_sjpfc"]
+[ext_resource type="AudioStream" uid="uid://bjccw881cyauh" path="res://audio/whisper.wav" id="23_g3t5b"]
+[ext_resource type="AudioStream" uid="uid://do6i6qyo3rhnv" path="res://audio/music03.wav" id="23_wpql2"]
+[ext_resource type="AudioStream" uid="uid://dgy47fbmho5a7" path="res://audio/music04.wav" id="24_lh2wm"]
+[ext_resource type="AudioStream" uid="uid://4vgdtpkpooij" path="res://audio/hatch_open.wav" id="25_agmmu"]
+[ext_resource type="Script" path="res://scenes/samples/GamePlayMechanics.gd" id="25_wg6yy"]
+[ext_resource type="AudioStream" uid="uid://cu61p750pi8yq" path="res://audio/border_reached.wav" id="26_5qe1o"]
+[ext_resource type="Texture2D" uid="uid://pgi2s7xu04d7" path="res://sprites/shapes/square.png" id="28_esv16"]
+[ext_resource type="Texture2D" uid="uid://dxw1q3j6yjggw" path="res://sprites/shapes/border.png" id="28_ik6bj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mcqdk"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_66rrk"]
+radius = 9.05539
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kv6em"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aogaw"]
+radius = 9.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bif8y"]
+atlas = ExtResource("18_b0bev")
+region = Rect2(5, 5, 33, 33)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rq4js"]
+load_path = "res://.godot/imported/interact_exit.png-0ea11f4db3eda4ee72176940243e890a.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32ymb"]
+atlas = SubResource("CompressedTexture2D_rq4js")
+region = Rect2(43, 5, 33, 33)
+
+[sub_resource type="Environment" id="Environment_vgchm"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.47
+glow_strength = 1.02
+glow_blend_mode = 0
+glow_hdr_threshold = 0.06
+fog_light_energy = 4.83
+fog_sun_scatter = 0.12
+fog_density = 0.1506
+
+[node name="main_game" type="Node"]
+
+[node name="pause_menu" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="pause_menu" parent="pause_menu" instance=ExtResource("6_qry4t")]
+z_as_relative = false
+
+[node name="InteractibleControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("15_1pxxe")
+
+[node name="PosterInteractible" parent="InteractibleControl" instance=ExtResource("16_mmms4")]
+interact_name = "[!] read poster"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractibleControl/PosterInteractible"]
+position = Vector2(79, -77)
+shape = SubResource("CircleShape2D_mcqdk")
+
+[node name="ShipInteractible" parent="InteractibleControl" instance=ExtResource("16_mmms4")]
+interact_name = "[!] view engine"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractibleControl/ShipInteractible"]
+position = Vector2(108, -77)
+shape = SubResource("CircleShape2D_66rrk")
+
+[node name="HelmInteractible" parent="InteractibleControl" instance=ExtResource("16_mmms4")]
+interact_name = " [!] view helm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractibleControl/HelmInteractible"]
+position = Vector2(164, -77)
+shape = SubResource("CircleShape2D_kv6em")
+
+[node name="CameraInteractible" parent="InteractibleControl" instance=ExtResource("16_mmms4")]
+interact_name = "[!] view camera"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractibleControl/CameraInteractible"]
+position = Vector2(194, -77)
+shape = SubResource("CircleShape2D_aogaw")
+
+[node name="ui" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("1_i04i0")
+
+[node name="end_screen" parent="ui" instance=ExtResource("3_y3okq")]
+
+[node name="helm_screen" parent="ui" instance=ExtResource("3_6x4ip")]
+
+[node name="image_screen" parent="ui" instance=ExtResource("4_k0lk2")]
+
+[node name="engine_screen" parent="ui" instance=ExtResource("5_vrgtx")]
+
+[node name="tutorial_poster" parent="ui" instance=ExtResource("8_kjiyd")]
+
+[node name="touch_controlls" type="CanvasLayer" parent="." groups=["mobile_controls"]]
+layer = 100
+script = ExtResource("14_l6v14")
+
+[node name="ControlDpad" parent="touch_controlls" instance=ExtResource("12_jusjl")]
+
+[node name="InteractBtn" type="TouchScreenButton" parent="touch_controlls"]
+position = Vector2(963, 440)
+scale = Vector2(2.26454, 2.26454)
+texture_normal = SubResource("AtlasTexture_bif8y")
+texture_pressed = SubResource("AtlasTexture_32ymb")
+
+[node name="Audio" type="Node2D" parent="."]
+
+[node name="SFX" type="Node2D" parent="Audio"]
+script = ExtResource("12_o2ee1")
+
+[node name="ClickSFX" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(164, -86)
+stream = ExtResource("20_v5gbp")
+bus = &"SFX"
+
+[node name="PingSFX" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(164, -86)
+stream = ExtResource("20_stj4q")
+max_distance = 5000.0
+attenuation = 45.2548
+bus = &"SFX"
+
+[node name="Ambience1" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(104, -82)
+stream = ExtResource("17_jlhs8")
+volume_db = -1.376
+max_distance = 100.0
+bus = &"SFX"
+
+[node name="Flicker1" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+stream = ExtResource("15_3uaui")
+bus = &"SFX"
+
+[node name="Flicker2" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+stream = ExtResource("16_i84gg")
+bus = &"SFX"
+
+[node name="Flicker3" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+stream = ExtResource("17_4qccx")
+bus = &"SFX"
+
+[node name="BadFind" type="AudioStreamPlayer" parent="Audio/SFX"]
+stream = ExtResource("18_x7hk4")
+volume_db = 17.887
+bus = &"SFX"
+
+[node name="Call01" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(138, -101)
+stream = ExtResource("20_03c2p")
+bus = &"SFX"
+
+[node name="Call02" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(75, 0)
+stream = ExtResource("21_0yst3")
+bus = &"SFX"
+
+[node name="Call03" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(0, -36)
+stream = ExtResource("22_sjpfc")
+bus = &"SFX"
+
+[node name="Call04" type="AudioStreamPlayer" parent="Audio/SFX"]
+stream = ExtResource("23_g3t5b")
+bus = &"SFX"
+
+[node name="HatchOpenSFX" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+stream = ExtResource("25_agmmu")
+bus = &"SFX"
+
+[node name="BorderReached" type="AudioStreamPlayer2D" parent="Audio/SFX"]
+position = Vector2(164, -86)
+stream = ExtResource("26_5qe1o")
+volume_db = 2.059
+attenuation = 45.2
+bus = &"SFX"
+
+[node name="Music" type="Node2D" parent="Audio"]
+script = ExtResource("18_nwjwi")
+
+[node name="ShipAmbi" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("18_1oxj5")
+volume_db = 0.668
+bus = &"SFX"
+
+[node name="Music1" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("19_0ksuy")
+bus = &"Music"
+
+[node name="Music2" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("21_bm7sm")
+bus = &"Music"
+
+[node name="Music3" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("22_gcpo8")
+bus = &"Music"
+
+[node name="Music4" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("23_wpql2")
+bus = &"Music"
+
+[node name="Music5" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("24_lh2wm")
+bus = &"Music"
+
+[node name="Lights" type="Node2D" parent="."]
+script = ExtResource("22_iqrhu")
+
+[node name="ShipLightMid" type="PointLight2D" parent="Lights"]
+position = Vector2(105, -36)
+color = Color(0.8, 0.419608, 0.0509804, 1)
+energy = 0.98
+texture = ExtResource("13_mlpdu")
+texture_scale = 0.28
+height = 1.0
+
+[node name="ShipLightRight" type="PointLight2D" parent="Lights"]
+position = Vector2(163, -36)
+color = Color(0.8, 0.419608, 0, 1)
+energy = 1.54
+texture = ExtResource("13_mlpdu")
+texture_scale = 0.28
+height = 1.0
+
+[node name="ShipLightLeft" type="PointLight2D" parent="Lights"]
+position = Vector2(50, -33)
+color = Color(0.831373, 0.392157, 0, 1)
+energy = 1.55
+texture = ExtResource("13_mlpdu")
+texture_scale = 0.28
+height = 1.0
+
+[node name="CameraLight" type="PointLight2D" parent="Lights"]
+position = Vector2(198, -84)
+color = Color(0, 1, 0.0156863, 1)
+energy = 0.69
+range_item_cull_mask = 2
+texture = ExtResource("13_mlpdu")
+texture_scale = 0.04
+
+[node name="EngineLight" type="PointLight2D" parent="Lights"]
+position = Vector2(103, -84)
+color = Color(0, 1, 0.0156863, 1)
+energy = 0.71
+range_item_cull_mask = 2
+texture = ExtResource("13_mlpdu")
+texture_scale = 0.04
+
+[node name="HelmLight" type="PointLight2D" parent="Lights"]
+position = Vector2(169, -99)
+color = Color(0, 1, 0.0156863, 1)
+energy = 0.83
+range_item_cull_mask = 2
+texture = ExtResource("13_mlpdu")
+texture_scale = 0.04
+
+[node name="HighlightPoster" type="PointLight2D" parent="Lights"]
+position = Vector2(78.5, -84.5)
+scale = Vector2(0.40625, 0.34375)
+energy = 7.19
+range_item_cull_mask = 2
+texture = ExtResource("28_ik6bj")
+
+[node name="HighlightEngine" type="PointLight2D" parent="Lights"]
+position = Vector2(107.75, -98.25)
+scale = Vector2(0.890625, 1.32813)
+energy = 7.19
+range_item_cull_mask = 2
+texture = ExtResource("28_ik6bj")
+
+[node name="HighlightHelm" type="PointLight2D" parent="Lights"]
+position = Vector2(164.75, -93)
+scale = Vector2(0.890625, 1)
+energy = 7.19
+range_item_cull_mask = 2
+texture = ExtResource("28_ik6bj")
+
+[node name="HighlightCam" type="PointLight2D" parent="Lights"]
+position = Vector2(192.75, -98.25)
+scale = Vector2(0.890625, 1.32813)
+energy = 7.19
+range_item_cull_mask = 2
+texture = ExtResource("28_ik6bj")
+
+[node name="InteractColor" type="PointLight2D" parent="Lights"]
+position = Vector2(99, -39)
+scale = Vector2(2.4, 1.94)
+energy = 6.85
+range_item_cull_mask = 8192
+texture = ExtResource("28_esv16")
+
+[node name="camera_player" type="Camera2D" parent="."]
+visibility_layer = 2
+position = Vector2(21, -29)
+zoom = Vector2(5, 5)
+editor_draw_limits = true
+
+[node name="CameraTargeter" type="Node" parent="camera_player" node_paths=PackedStringArray("camera")]
+script = ExtResource("5_8twu0")
+camera = NodePath("..")
+max_zoom = 5.0
+margin = Vector2(0, 0)
+targets = Array[NodePath]([NodePath("../../platformer_character")])
+
+[node name="platformer_character" parent="." groups=["Saveable"] instance=ExtResource("7_y5jga")]
+light_mask = 3
+z_index = 1
+position = Vector2(21, -29)
+motion_mode = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.105882, 0.117647, 0.176471, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vgchm")
+
+[node name="Ground" type="TileMap" parent="."]
+visibility_layer = 3
+y_sort_enabled = true
+tile_set = ExtResource("5_iijwm")
+format = 2
+layer_0/y_sort_enabled = true
+layer_0/tile_data = PackedInt32Array(131119, 327680, 0, 131120, 327680, 0, 131121, 327680, 0, 131122, 327680, 0, 131123, 262144, 0, 131124, 262144, 0, 131125, 262144, 0, 131072, 327680, 0, 131073, 327680, 0, 131074, 327680, 0, 131075, 327680, 0, 131076, 327680, 0, 131077, 327680, 0, 131078, 327680, 0, 131079, 327680, 0, 131080, 327680, 0, 131081, 327680, 0, 131082, 327680, 0, 131083, 327680, 0, 131084, 327680, 0, 131085, 327680, 0, 131086, 327680, 0, 131087, 327680, 0, 131088, 327680, 0, 131089, 327680, 0, 131090, 327680, 0, 131091, 327680, 0, 131092, 327680, 0, 131093, 327680, 0, 131094, 327680, 0, 131095, 327680, 0, 131096, 327680, 0, 131097, 327680, 0, 131098, 327680, 0, 131099, 327680, 0, 131100, 327680, 0, 131101, 327680, 0, 131102, 327680, 0, 131103, 327680, 0, 131104, 327680, 0, 131105, 327680, 0, 131106, 327680, 0, 131107, 327680, 0, 131108, 327680, 0, 131109, 327680, 0, 131110, 327680, 0, 131111, 327680, 0, 131112, 327680, 0, 131113, 327680, 0, 131114, 327680, 0, 131115, 327680, 0, 131116, 327680, 0, 131117, 327680, 0, 131118, 327680, 0, -327680, 327680, 0, -262144, 327680, 0, -196608, 327680, 0, -131072, 327680, 0, -65536, 327680, 0, 0, 327680, 0, 65536, 327680, 0, -327679, 327680, 0, -262143, 327680, 0, -196607, 327680, 0, -131071, 327680, 0, -65535, 327680, 0, 1, 327680, 0, 65537, 327680, 0, -1376204, 327680, 0, -1310668, 327680, 0, -1245132, 327680, 0, -1179596, 327680, 0, -1114060, 327680, 0, -1048524, 327680, 0, -982988, 327680, 0, -917452, 327680, 0, -851916, 327680, 0, -786380, 327680, 0, -720844, 327680, 0, -655308, 327680, 0, -589772, 327680, 0, -524236, 327680, 0, -458700, 327680, 0, -393164, 327680, 0, -327628, 327680, 0, -262092, 327680, 0, -196556, 327680, 0, -131020, 327680, 0, -65484, 327680, 0, 52, 327680, 0, 65588, 327680, 0, -1376203, 327680, 0, -1310667, 327680, 0, -1245131, 327680, 0, -1179595, 327680, 0, -1114059, 327680, 0, -1048523, 327680, 0, -982987, 327680, 0, -917451, 327680, 0, -851915, 327680, 0, -786379, 327680, 0, -720843, 327680, 0, -655307, 327680, 0, -589771, 327680, 0, -524235, 327680, 0, -458699, 327680, 0, -393163, 327680, 0, -327627, 327680, 0, -262091, 327680, 0, -196555, 327680, 0, -131019, 327680, 0, -65483, 327680, 0, 53, 327680, 0, 65589, 327680, 0, -1376256, 327680, 0, -1310720, 327680, 0, -1376255, 327680, 0, -1310719, 327680, 0, -1376254, 327680, 0, -1310718, 327680, 0, -1376253, 327680, 0, -1310717, 327680, 0, -1376252, 327680, 0, -1310716, 327680, 0, -1376251, 327680, 0, -1310715, 327680, 0, -1376250, 327680, 0, -1310714, 327680, 0, -1376249, 327680, 0, -1310713, 327680, 0, -1376248, 327680, 0, -1310712, 327680, 0, -1376247, 327680, 0, -1310711, 327680, 0, -1376246, 327680, 0, -1310710, 327680, 0, -1376245, 327680, 0, -1310709, 327680, 0, -1376244, 327680, 0, -1310708, 327680, 0, -1376243, 327680, 0, -1310707, 327680, 0, -1376242, 327680, 0, -1310706, 327680, 0, -1376241, 327680, 0, -1310705, 327680, 0, -1376240, 327680, 0, -1310704, 327680, 0, -1376239, 327680, 0, -1310703, 327680, 0, -1376238, 327680, 0, -1310702, 327680, 0, -1376237, 327680, 0, -1310701, 327680, 0, -1376236, 327680, 0, -1310700, 327680, 0, -1376235, 327680, 0, -1310699, 327680, 0, -1376234, 327680, 0, -1310698, 327680, 0, -1376233, 327680, 0, -1310697, 327680, 0, -1376232, 327680, 0, -1310696, 327680, 0, -1376231, 327680, 0, -1310695, 327680, 0, -1376230, 327680, 0, -1310694, 327680, 0, -1376229, 327680, 0, -1310693, 327680, 0, -1376228, 327680, 0, -1310692, 327680, 0, -1376227, 327680, 0, -1310691, 327680, 0, -1376226, 327680, 0, -1310690, 327680, 0, -1376225, 327680, 0, -1310689, 327680, 0, -1376224, 327680, 0, -1310688, 327680, 0, -1376223, 327680, 0, -1310687, 327680, 0, -1376222, 327680, 0, -1310686, 327680, 0, -1376221, 327680, 0, -1310685, 327680, 0, -1376220, 327680, 0, -1310684, 327680, 0, -1376219, 327680, 0, -1310683, 327680, 0, -1376218, 327680, 0, -1310682, 327680, 0, -1376217, 327680, 0, -1310681, 327680, 0, -1376216, 327680, 0, -1310680, 327680, 0, -1376215, 327680, 0, -1310679, 327680, 0, -1376214, 327680, 0, -1310678, 327680, 0, -1376213, 327680, 0, -1310677, 327680, 0, -1376212, 327680, 0, -1310676, 327680, 0, -1376211, 327680, 0, -1310675, 327680, 0, -1376210, 327680, 0, -1310674, 327680, 0, -1376209, 327680, 0, -1310673, 327680, 0, -1376208, 327680, 0, -1310672, 327680, 0, -1376207, 327680, 0, -1310671, 327680, 0, -1376206, 327680, 0, -1310670, 327680, 0, -1376205, 327680, 0, -1310669, 327680, 0, -1245184, 327680, 0, -1179648, 327680, 0, -1114112, 327680, 0, -1048576, 327680, 0, -983040, 327680, 0, -917504, 327680, 0, -851968, 327680, 0, -1245183, 327680, 0, -1179647, 327680, 0, -1114111, 327680, 0, -1048575, 327680, 0, -983039, 327680, 0, -917503, 327680, 0, -851967, 327680, 0, -786432, 327680, 0, -720896, 327680, 0, -655360, 327680, 0, -589824, 327680, 0, -524288, 327680, 0, -458752, 327680, 0, -393216, 327680, 0, -786431, 327680, 0, -720895, 327680, 0, -655359, 327680, 0, -589823, 327680, 0, -524287, 327680, 0, -458751, 327680, 0, -393215, 327680, 0, 196608, 327680, 0, 196609, 327680, 0, 196610, 327680, 0, 196611, 327680, 0, 196612, 327680, 0, 196613, 327680, 0, 196614, 327680, 0, 196615, 327680, 0, 196616, 327680, 0, 196617, 327680, 0, 196618, 327680, 0, 196619, 327680, 0, 196620, 327680, 0, 196621, 327680, 0, 196622, 327680, 0, 196623, 327680, 0, 196624, 327680, 0, 196625, 327680, 0, 196626, 327680, 0, 196627, 327680, 0, 196628, 327680, 0, 196629, 327680, 0, 196630, 327680, 0, 196631, 327680, 0, 196632, 327680, 0, 196633, 327680, 0, 196634, 327680, 0, 196635, 327680, 0, 196636, 327680, 0, 196637, 327680, 0, 196638, 327680, 0, 196639, 327680, 0, 196640, 327680, 0, 196641, 327680, 0, 196642, 327680, 0, 196643, 327680, 0, 196644, 327680, 0, 196645, 327680, 0, 196646, 327680, 0, 196647, 327680, 0, 196648, 327680, 0, 196649, 327680, 0, 196650, 327680, 0, 196651, 327680, 0, 196652, 327680, 0, 196653, 327680, 0, 196654, 327680, 0, 196655, 327680, 0, 196656, 327680, 0, 196657, 327680, 0, 196658, 327680, 0, 196659, 262144, 0, 196660, 262144, 0, 196661, 262144, 0)
+script = ExtResource("6_ljroe")
+
+[node name="MainBG" type="TextureRect" parent="."]
+light_mask = 3
+offset_left = -128.0
+offset_top = -163.0
+offset_right = 421.0
+offset_bottom = 95.0
+texture = ExtResource("8_xssx7")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="GamePlayMechanics" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("25_wg6yy")

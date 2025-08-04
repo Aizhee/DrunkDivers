@@ -1,0 +1,107 @@
+[gd_scene load_steps=19 format=3 uid="uid://djujqcbughbl"]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_kcrr8"]
+[ext_resource type="Theme" uid="uid://byds11vsd6ber" path="res://themes/pixelart/pixelart.tres" id="2_807cf"]
+[ext_resource type="Resource" path="res://game_resources/is_paused_reference.tres" id="3_ahtvt"]
+[ext_resource type="PackedScene" path="res://scenes/common/ui/save_button.tscn" id="4_hed7j"]
+[ext_resource type="FontFile" uid="uid://b2rmuu2e53q1m" path="res://fonts/VCR_OSD_MONO.ttf" id="4_qbaj4"]
+[ext_resource type="PackedScene" uid="uid://dspbxs4uhi55t" path="res://scenes/common/ui/load_button.tscn" id="5_mxgd3"]
+[ext_resource type="Theme" uid="uid://dogtkrqueit6j" path="res://themes/defaultt.tres" id="6_evtcd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j07ig"]
+font_size = 141
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qliat"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qu3pk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_565oq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00gxd"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xuumx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_picvo"]
+bg_color = Color(0.596078, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mut7l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dea3g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0lyb"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2ued"]
+
+[node name="pause_menu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme = ExtResource("2_807cf")
+script = ExtResource("1_kcrr8")
+is_paused = ExtResource("3_ahtvt")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941176, 0.0862745, 0.129412, 0.866667)
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AspectRatioContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AspectRatioContainer/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="AspectRatioContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_qbaj4")
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_j07ig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="main_menu_button" parent="AspectRatioContainer/MarginContainer/VBoxContainer" instance=ExtResource("4_hed7j")]
+layout_mode = 2
+theme = ExtResource("6_evtcd")
+theme_type_variation = &"new"
+theme_override_fonts/font = ExtResource("4_qbaj4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_qliat")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qu3pk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_565oq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_00gxd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xuumx")
+text = "MAIN MENU"
+
+[node name="back_button" parent="AspectRatioContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_mxgd3")]
+layout_mode = 2
+theme = ExtResource("6_evtcd")
+theme_override_fonts/font = ExtResource("4_qbaj4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_picvo")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mut7l")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dea3g")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h0lyb")
+theme_override_styles/focus = SubResource("StyleBoxFlat_y2ued")
+text = "RESUME"

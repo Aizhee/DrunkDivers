@@ -1,0 +1,293 @@
+[gd_scene load_steps=42 format=3 uid="uid://bwtmsmglkedma"]
+
+[ext_resource type="Texture2D" uid="uid://dsitpf5fjwv5p" path="res://img/guiengine.png" id="1_cy6ba"]
+[ext_resource type="Script" path="res://sprites/ui/engine_screen.gd" id="1_f6mb0"]
+[ext_resource type="Texture2D" uid="uid://cabvji5qumcss" path="res://sprites/ui/lever-sheet.png" id="2_gg3xu"]
+[ext_resource type="FontFile" uid="uid://ctoauuamh6s7l" path="res://fonts/Super Mario Bros. 2.ttf" id="3_bfch7"]
+[ext_resource type="Texture2D" uid="uid://dtqm5g1lbo0vl" path="res://sprites/ui/interact_exit.png" id="5_opskj"]
+[ext_resource type="AudioStream" uid="uid://6byncmjcm43j" path="res://audio/lever_up.wav" id="6_233ge"]
+[ext_resource type="AudioStream" uid="uid://y3twj2x6bgdn" path="res://audio/lever_down.wav" id="7_swduy"]
+[ext_resource type="Texture2D" uid="uid://cefxb4tvjmt1k" path="res://sprites/light_textures/light_fade.png" id="8_y6lf8"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1qblv"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_72nrn"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hb3r4"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_oiy4j"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_vlmt5"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_5h0x6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bmuwc"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_040xi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8g0s"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(0, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmnws"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(25, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1634w"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(50, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55fx5"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(75, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjler"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(100, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfbyx"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(100, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgo26"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(125, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fesex"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(150, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii8bs"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(175, 0, 25, 87)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7ceg"]
+atlas = ExtResource("2_gg3xu")
+region = Rect2(200, 0, 25, 87)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eox5c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8g0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmnws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1634w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55fx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjler")
+}],
+"loop": false,
+"name": &"toggle_off",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfbyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgo26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fesex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii8bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7ceg")
+}],
+"loop": false,
+"name": &"toggle_on",
+"speed": 30.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u3qgx"]
+load_path = "res://.godot/imported/buttons.png-4e804947c7a6781302cb15ad76a9551d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duq0u"]
+atlas = SubResource("CompressedTexture2D_u3qgx")
+region = Rect2(2, 27, 28, 21)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_435b6"]
+load_path = "res://.godot/imported/buttons.png-4e804947c7a6781302cb15ad76a9551d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwu0m"]
+atlas = SubResource("CompressedTexture2D_435b6")
+region = Rect2(35, 28, 27, 20)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qdalt"]
+load_path = "res://.godot/imported/buttons.png-4e804947c7a6781302cb15ad76a9551d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8a7y"]
+atlas = SubResource("CompressedTexture2D_qdalt")
+region = Rect2(3, 77, 27, 21)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_582si"]
+load_path = "res://.godot/imported/buttons.png-4e804947c7a6781302cb15ad76a9551d.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1vrv"]
+atlas = SubResource("CompressedTexture2D_582si")
+region = Rect2(35, 78, 26, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxrhu"]
+atlas = ExtResource("5_opskj")
+region = Rect2(5, 43, 33, 33)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bhyxv"]
+load_path = "res://.godot/imported/interact_exit.png-0ea11f4db3eda4ee72176940243e890a.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_espuf"]
+atlas = SubResource("CompressedTexture2D_bhyxv")
+region = Rect2(43, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuyfy"]
+atlas = SubResource("CompressedTexture2D_bhyxv")
+region = Rect2(43, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxycl"]
+atlas = ExtResource("5_opskj")
+region = Rect2(5, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cs08a"]
+atlas = ExtResource("5_opskj")
+region = Rect2(5, 43, 33, 33)
+
+[node name="engine_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f6mb0")
+
+[node name="ImageScreenBg" type="TextureRect" parent="."]
+modulate = Color(0.498039, 0.498039, 0.498039, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cy6ba")
+
+[node name="CheckButton" type="CheckButton" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 932.0
+offset_top = 131.0
+offset_right = 1064.0
+offset_bottom = 372.0
+theme_override_icons/checked = SubResource("PlaceholderTexture2D_1qblv")
+theme_override_icons/checked_disabled = SubResource("PlaceholderTexture2D_72nrn")
+theme_override_icons/unchecked = SubResource("PlaceholderTexture2D_hb3r4")
+theme_override_icons/unchecked_disabled = SubResource("PlaceholderTexture2D_oiy4j")
+theme_override_icons/checked_mirrored = SubResource("PlaceholderTexture2D_vlmt5")
+theme_override_icons/checked_disabled_mirrored = SubResource("PlaceholderTexture2D_5h0x6")
+theme_override_icons/unchecked_mirrored = SubResource("PlaceholderTexture2D_bmuwc")
+theme_override_icons/unchecked_disabled_mirrored = SubResource("PlaceholderTexture2D_040xi")
+
+[node name="Lever" type="AnimatedSprite2D" parent="ImageScreenBg"]
+position = Vector2(995, 258)
+scale = Vector2(4.29, 4.29)
+sprite_frames = SubResource("SpriteFrames_eox5c")
+animation = &"toggle_off"
+
+[node name="MinusSpeed" type="TextureButton" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 904.0
+offset_top = 520.0
+offset_right = 932.0
+offset_bottom = 545.0
+scale = Vector2(2.72176, 2.72176)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_duq0u")
+texture_pressed = SubResource("AtlasTexture_qwu0m")
+
+[node name="AddSpeed" type="TextureButton" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 1017.0
+offset_top = 520.0
+offset_right = 1045.0
+offset_bottom = 541.0
+scale = Vector2(2.72176, 2.72176)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_g8a7y")
+texture_pressed = SubResource("AtlasTexture_n1vrv")
+
+[node name="StatusText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 110.0
+offset_right = 383.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_bfch7")
+theme_override_font_sizes/font_size = 20
+text = "Engine Status:
+current max speed:"
+vertical_alignment = 1
+
+[node name="EngineStatus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 388.0
+offset_top = 110.0
+offset_right = 528.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_bfch7")
+theme_override_font_sizes/font_size = 20
+text = "offline"
+vertical_alignment = 1
+
+[node name="EngineStatus2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 468.0
+offset_top = 136.0
+offset_right = 608.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_bfch7")
+theme_override_font_sizes/font_size = 20
+text = "0M/S"
+vertical_alignment = 1
+
+[node name="CloseBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1097.0
+offset_top = 15.0
+offset_right = 1130.0
+offset_bottom = 48.0
+scale = Vector2(1.40524, 1.40524)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_nxrhu")
+texture_pressed = SubResource("AtlasTexture_espuf")
+texture_hover = SubResource("AtlasTexture_vuyfy")
+texture_disabled = SubResource("AtlasTexture_fxycl")
+texture_focused = SubResource("AtlasTexture_cs08a")
+
+[node name="lever_up_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_233ge")
+volume_db = 14.0
+bus = &"SFX"
+
+[node name="lever_down_sfx" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_swduy")
+volume_db = 14.0
+bus = &"SFX"
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+z_index = 1
+z_as_relative = false
+position = Vector2(396, 297)
+scale = Vector2(2.272, 2.174)
+color = Color(0.0156863, 1, 0, 1)
+energy = 4.05
+range_layer_max = 2
+texture = ExtResource("8_y6lf8")

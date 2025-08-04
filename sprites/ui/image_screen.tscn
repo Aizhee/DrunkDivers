@@ -1,0 +1,168 @@
+[gd_scene load_steps=17 format=3 uid="uid://couw47qtowlba"]
+
+[ext_resource type="Texture2D" uid="uid://b6ar51q4ut1po" path="res://img/guicam.png" id="1_2vm7f"]
+[ext_resource type="Script" path="res://sprites/ui/image_screen.gd" id="1_qj8vh"]
+[ext_resource type="Texture2D" uid="uid://bskp0qyqd2pln" path="res://sprites/ui/cam_btn-sheet.png" id="3_bqxk0"]
+[ext_resource type="FontFile" uid="uid://ctoauuamh6s7l" path="res://fonts/Super Mario Bros. 2.ttf" id="3_pph25"]
+[ext_resource type="Texture2D" uid="uid://dtqm5g1lbo0vl" path="res://sprites/ui/interact_exit.png" id="3_xckj0"]
+[ext_resource type="PackedScene" uid="uid://14570jttd8fu" path="res://scenes/samples/terrain.tscn" id="6_hlxj0"]
+[ext_resource type="AudioStream" uid="uid://c86ev17r7h7wc" path="res://audio/picture.wav" id="7_jnpab"]
+[ext_resource type="Texture2D" uid="uid://cefxb4tvjmt1k" path="res://sprites/light_textures/light_fade.png" id="8_pav5e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dfm6"]
+atlas = ExtResource("3_bqxk0")
+region = Rect2(0.268978, 0.21584, 29.8638, 28.9179)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfbg2"]
+atlas = ExtResource("3_bqxk0")
+region = Rect2(30, 1, 29, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1opok"]
+atlas = ExtResource("3_xckj0")
+region = Rect2(5, 43, 33, 33)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ppix7"]
+load_path = "res://.godot/imported/interact_exit.png-0ea11f4db3eda4ee72176940243e890a.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlkyl"]
+atlas = SubResource("CompressedTexture2D_ppix7")
+region = Rect2(43, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pn0r"]
+atlas = SubResource("CompressedTexture2D_ppix7")
+region = Rect2(43, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26psa"]
+atlas = ExtResource("3_xckj0")
+region = Rect2(5, 43, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik18s"]
+atlas = ExtResource("3_xckj0")
+region = Rect2(5, 43, 33, 33)
+
+[node name="image_screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qj8vh")
+
+[node name="ImageScreenBg" type="TextureRect" parent="."]
+modulate = Color(0.478431, 0.478431, 0.478431, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2vm7f")
+
+[node name="StatusText" type="Label" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 35.0
+offset_right = 790.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_pph25")
+theme_override_font_sizes/font_size = 20
+text = "Collected:   /
+Identified as: "
+vertical_alignment = 1
+
+[node name="TotalCollectedCountText" type="Label" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 691.0
+offset_top = 22.0
+offset_right = 756.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_pph25")
+theme_override_font_sizes/font_size = 20
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollectedCountText" type="Label" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 623.0
+offset_top = 35.0
+offset_right = 663.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_pph25")
+theme_override_font_sizes/font_size = 20
+text = "0
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IndentifiedTest" type="Label" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 698.0
+offset_top = 61.0
+offset_right = 1077.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.0195313, 0.628906, 0.109375, 1)
+theme_override_fonts/font = ExtResource("3_pph25")
+theme_override_font_sizes/font_size = 20
+text = "???"
+vertical_alignment = 1
+
+[node name="GenerateImageBtn" type="TextureButton" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 357.0
+offset_right = 108.0
+offset_bottom = 385.0
+scale = Vector2(5.20176, 5.20176)
+texture_normal = SubResource("AtlasTexture_6dfm6")
+texture_pressed = SubResource("AtlasTexture_nfbg2")
+
+[node name="SubViewport" type="SubViewport" parent="ImageScreenBg"]
+transparent_bg = true
+handle_input_locally = false
+gui_embed_subwindows = true
+size = Vector2i(85, 65)
+size_2d_override_stretch = true
+render_target_update_mode = 3
+
+[node name="Terrain3D" parent="ImageScreenBg/SubViewport" instance=ExtResource("6_hlxj0")]
+
+[node name="Image" type="TextureRect" parent="ImageScreenBg"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 95.0
+offset_right = 1080.0
+offset_bottom = 623.0
+
+[node name="TakePictureSound" type="AudioStreamPlayer" parent="ImageScreenBg"]
+stream = ExtResource("7_jnpab")
+bus = &"SFX"
+
+[node name="PointLight2D" type="PointLight2D" parent="ImageScreenBg"]
+z_index = 1
+z_as_relative = false
+position = Vector2(723, 296)
+scale = Vector2(2.272, 2.174)
+color = Color(0.0156863, 1, 0, 1)
+energy = 6.16
+range_layer_max = 2
+texture = ExtResource("8_pav5e")
+
+[node name="CloseBtn" type="TextureButton" parent="."]
+light_mask = 2
+layout_mode = 0
+offset_left = 1097.0
+offset_top = 15.0
+offset_right = 1130.0
+offset_bottom = 48.0
+scale = Vector2(1.40524, 1.40524)
+action_mode = 0
+texture_normal = SubResource("AtlasTexture_1opok")
+texture_pressed = SubResource("AtlasTexture_rlkyl")
+texture_hover = SubResource("AtlasTexture_7pn0r")
+texture_disabled = SubResource("AtlasTexture_26psa")
+texture_focused = SubResource("AtlasTexture_ik18s")
